@@ -1,0 +1,695 @@
+\documentclass[12 pt]{article}
+
+\usepackage[english]{babel}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{breqn}
+\usepackage{multicol}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{natbib}
+\renewcommand{\figurename}{Gambar}
+\onehalfspacing
+
+\title{\textbf{PEMODELAN MATEMATIKA DAN ANALISIS KESTABILAN KASUS COVID-19 DI ETHIOPIA}}
+\author{\LARGE{KELOMPOK 4}}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}
+\begin{tabular}{ccc}
+  & \textbf{\large{Anggota Kelompok: }} &   \\ 
+   & Hilmi Rahman Nurdiansyah (5002211075) &    \\ 
+   & Rifat Hafidzurahim (5002211170)  &    \\ 
+   & Mohammad Febryan Khamim (5002221072)  &    \\ 
+\end{tabular}
+\end{center}
+
+\vspace{0.6cm}
+
+\section{\LARGE{Pendahuluan}}
+\subsection{Latar Belakang}
+Coronavirus Disease (Covid-19) merupakan penyakit yang disebabkan oleh virus corona dan memiliki potensi penularan dari seseorang yang terpapar. Pada kurun 2019 – 2021 lalu, penyakit ini sempat menjadi sebuah pandemi karena proses penyebarannya yang cukup masif. Wabah tersebut pertama kali teridentifikasi di Wuhan, China pada Desember 2019. Sejak awal pandemi Covid-19 merebak, World Health Organization (WHO) melaporkan terdapat 777 juta jiwa yang terkonfirmasi menderita Covid-19. 
+
+Berbagai tindakan pencegahan disarankan untuk mengatasi pandemi ini, seperti menghindari kontak dekat dengan orang sakit, tidak menyentuh mata, hidung, dan mulut dengan tangan yang belum dicuci, mencuci tangan dengan sabun dan air setidaknya selama 20 detik, dan menggunakan pembersih tangan berbasis alkohol dengan kandungan alkohol minimal 60\% bila sabun dan air tidak tersedia. Untuk individu yang terinfeksi, dianjurkan untuk tetap di rumah, menutup mulut atau hidung saat batuk atau bersin dengan tisu, lalu membuang tisu ke tempat sampah, dan membersihkan serta mendisinfeksi benda yang sering disentuh. Selain itu, karantina rumah selama 14 hari dianjurkan setelah kontak terakhir dengan pasien yang dikonfirmasi COVID-19.
+
+Pemodelan matematika dengan analisis titik kesetimbangan dan kestabilan merupakan alat penting dalam memahami dinamika penyebaran penyakit serta mengetahui bagaimana prediksi pola penyebaran Covid-19 pada masa mendatang. Beberapa penelitian sebelumnya telah menggunakan model matematika untuk memprediksi penyebaran COVID-19, seperti model SIR di Pakistan dan model SEIR di Wuhan yang mempertimbangkan respons perilaku masyarakat dan kebijakan pemerintah. Namun, penelitian-penelitian ini umumnya hanya mengeksplorasi dinamika penyebaran, tanpa menyertakan strategi kontrol optimal berbasis Prinsip Maksimum Pontryagin (\cite{tilahun2021mathematical}).
+
+Dalam penelitian ini, model SEIR diaplikasikan guna memperoleh model matematis pola penyebaran penyakit Covid-19. Melalui hasil pemodelan tersebut, selanjutnya akan dilaksanakan sebuah analisis dengan tujuan dapat mengetahui bagaimana karakteristik pola penyebaran penyakit Covid-19 di Ethiopia.  
+
+\subsection{Batasan Masalah}
+Dalam penelitian ini, permasalahan penyebaran Covid-19 akan dibatasi ruang lingkup pembahasannya. Adapun batasan masalah yang diberikan adalah sebagai berikut. 
+
+\begin{enumerate}
+    \item Model yang digunakan adalah menggunakan model matematis penyebaran Covid-19 yang digagas oleh. 
+    
+    \item Penelitian ini akan menganalisis kestabilan dari titik kesetimbangan bebas penyakit dan endemik pemodelan matematika kasus Covid-19 di Ethiopia
+\end{enumerate}
+
+\subsection{Manfaat Penelitian}
+Berdasarkan beberapa permasalahan yang telah diuraikan, penelitian ini memiliki beberapa manfaat di antaranya sebagai berikut. 
+\begin{enumerate}
+    \item	Bagi penyusun, penelitian ini menjadi sebuah metode untuk menambah pengetahuan dan kemampuan dalam mengaplikasikan ilmu matematika.
+
+    \item Bagi pemerintah, penelitian ini dapat dijadikan bahan pertimbangan untuk menentukan kebijakan yang akan diambil terkait upaya penanggulangan Covid-19. 
+\end{enumerate}
+
+\newpage
+
+\section{\LARGE{Hasil dan Pembahasan}}
+
+\subsection{Model Matematika kasus Penyebaran Covid-19 di Ethiopia}
+Model matematika penyebaran Covid-19 yang digunakan dalam penelitian ini merujuk dari model matematika yang telah dikembangkan pada Mathematical Modeling and Optimal Control Analysis of COVID-19 in Ethiopia (Alemneh, Haileyesus T. \& Tilahun, Getachew T., 2020. Dalam jurnal tersebut disebutkan bahwa pemodelan matematika penyebaran Covid-19 di Ethiopia memiliki batasan-batasan sebagai berikut. 
+
+\begin{enumerate}
+    \item Tingkat rekrutmen pada model ini hanya ditujukan pada populasi Susceptible atau kelompok rentan.
+    \item Individu yang telah sembuh dari penyakit Covid-19, atau dalam kasus ini telah memperoleh hasil tes negatif Covid-19, berpotensi kembali menjadi kelompok rentan atau kelompok Susceptible (S). 
+
+\end{enumerate}
+
+Sesuai dengan uraian batasan permasalahan di atas, sebuah diagram kompartemen pola penyebaran penyakit Covid-19 di Ethiopia dapat dibentuk seperti pada gambar di bawah. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{foto/diagram compartment matsis.png} % Nama folder + nama file
+    \renewcommand{\figurename}{Gambar} %Buat ngerubah figure jadi gambar%
+    \renewcommand{\thefigure}{\thesubsection} %buat ngisi subsection%
+    \caption{Diagram kompartemen.}
+    \label{fig:gambar_2_1}
+\end{figure}
+
+Berdasarkan diagram kompartemen pada Gambar 2.1, konstruksi model matematika penyebaran Covid-19 DI Ethiopia dapat dijelaskan lewat langkah-langkah seperti uraian berikut. 
+
+\begin{enumerate}
+    \item 	\textbf{Besarnya laju kelompok Susceptible (S)} atau kelompok rentan dipengaruhi oleh banyaknya kelahiran setiap waktu t sebanyak $\pi$. Selain itu, kelompok rentan juga akan terus bertambah seiring banyaknya individu dari populasi yang telah sembuh kembali menjadi kelompok rentan dengan laju sebesar $\eta$. Sementara itu, banyaknya individu pada kelompok rentan akan terus berkurang seiring banyaknya kontak yang dengan kelompok terpapar dan kelompok penderita Covid-19 dengan laju $\beta$. Lebih spesifik, model ini membedakan antara proporsi kontak kelompok rentan dengan kelompok terpapar masa inkubasi (tanpa gejala) dilambangkan $\sigma_2$ dan proporsi kontak kelompok rentan dengan kelompok terpapar bergejala dilambangkan $\sigma_1$. Selain itu, kelompok Susceptible (S) pun berkurang seiring bertambahnya individu yang meninggal akibat kematian alami dengan laju $\mu$.
+
+    \begin{equation}
+        \frac{dS}{dt} = \pi + \mu R - \beta (\sigma_1 I + \sigma_2 E) S - \mu S
+    \end{equation}
+
+\item 	\textbf{Besarnya laju kelompok terpapar pada masa inkubasi atau Exposed (E)} merupakan kelompok yang dipengaruhi akibat jumlah individu pada kelompok rentan yang melakukan kontak dengan individu terjangkit Covid-19 dengan laju sebesar $\beta$. Selain itu, E juga dipengaruhi oleh turunnya populasi akibat kematian alami dengan laju $\mu$. Bukan hanya itu, kelompok E akan turut berkurang seiring adanya kelompok terpapar yang telah sembuh dari penyakit dengan proporsi sebesar $\delta$. 
+
+    \begin{equation}
+        \frac{dE}{dt} = \beta (\sigma_1 I + \sigma_2 E) S - (\delta + \mu) E
+    \end{equation}
+
+\item 	\textbf{Besarnya laju kelompok terinfeksi bergejala atau Infected (I)} merupakan kelompok terpapar Covid-19, tetapi saat ini statusnya telah terkonfirmasi atau telah muncul gejala. Kelompok ini bertambah seiring banyaknya kelompok terinfeksi tak bergejala dengan laju $\tau$$\delta$. Selain itu, populasi ini turut berkurang seiring adanya kematian akibat penyakit Covid-19 dengan laju $\mu$.
+    
+    \begin{equation}
+        \frac{dI}{dt} = \tau \delta E - (\varepsilon + \rho + \mu)I
+    \end{equation}
+
+\item 	\textbf{Besarnya laju kelompok yang telah berhasil sembuh atau Recovered (R)} merupakan kelompok yang telah melalui tahap terpapar. Kelompok ini bertambah seiring banyaknya kelompok terinfeksi yang telah sembuh dengan laju sebesar $\varepsilon$. Selain itu, kelompok Recovered (R) turut meningkat seiring pertambahan kelompok terpapar tak bergejala akan mengalami kesembuhan dengan laju $\delta$ dan (1-$\tau$). Sementara kelompok Recovered (R) akan berkurang selaras dengan banyaknya kematian alami dengan laju $\mu$. Bukan hanya itu, tidak menutup kemungkinan kelompok yang telah sembuh dapat menjadi kelompok rentan karena kekebalannya telah menurun. Kelompok sembuh yang kembali menjadi kelompok rentan akan bertambah dengan laju $\eta$. 
+    
+    \begin{equation}
+        \frac{dR}{dt} = (1 - \tau) \delta E + \varepsilon I - (\mu + \eta) R
+    \end{equation}
+\end{enumerate}
+
+Berdasarkan penjabaran tersebut, diperoleh beberapa persamaan dalam model matematika penyebaran penyakit Covid-19 di Ethiopia adalah sebagai berikut. 
+
+    \begin{equation*}
+        \frac{dS}{dt} = \pi + \mu R - \beta (\sigma_1 I + \sigma_2 E) S - \mu S
+    \end{equation*}
+    \begin{equation*}
+        \frac{dE}{dt} = \beta (\sigma_1 I + \sigma_2 E) S - (\delta + \mu) E
+    \end{equation*}
+    \begin{equation*}
+        \frac{dI}{dt} = \tau \delta E - (\varepsilon + \rho + \mu)I
+    \end{equation*}
+    \begin{equation*}
+        \frac{dR}{dt} = (1 - \tau) \delta E + \varepsilon I - (\mu + \eta) R
+    \end{equation*}
+
+Parameter serta variabel tersebut merepresentasikan beberapa kejadian atau kondisi yang terjadi dalam kasus penyebaran Covid-19 di Ethiopia. Keterangan tiap-tiap variabel dan parameter sebagai berikut. 
+
+{\setlength{\baselineskip}{0.5\baselineskip}
+
+\begin{enumerate}
+    \item[] S : Jumlah populasi rentan
+    \item[] E : Jumlah populasi terpapar Covid-19 dalam masa inkubasi
+    \item[] I : Jumlah populasi terpapar Covid-19 yang telah terkonfirmasi
+    \item[] R : Jumlah populasi sembuh dari Covid-19
+    \item[] $\pi$ : Tingkat rekrutmen individu dalam model (pertambahan penduduk)
+    \item[] $\beta$ : Tingkat kontak individu rentan dengan kelompok terinfeksi tak bergejala (E)
+    \item[] $\rho$ : Laju kematian akibat penyakit Covid-19
+    \item[] $\delta$ : Proporsi individu terpapar (E)
+    \item[] $\varepsilon$ : Laju kesembuhan dari Covid-19
+    \item[] $\tau$ : Proporsi kelompok terpapar (E) yang telah terkonfirmasi (I)
+    \item[] $\mu$ : Laju kematian alami (bukan Covid-19)
+    \item[] $\eta$ : Proporsi individu yang telah sembuh dan kembali menjadi kelompok rentan
+    \item[] $\sigma_1$ : Tingkat kontak antara individu terpapar bergejala dengan kelompok rentan
+    \item[] $\sigma_2$ : Tingkat kontak antara individu terpapar masa inkubasi (tanpa gejala) dengan kelompok rentan
+\end{enumerate}
+}
+Berdasarkan jurnal \textbf{"Mathematical Modeling and Optimal Control Analysis of COVID-19 in Ethiopia"} oleh \cite{tilahun2021mathematical}, diketahui beberapa nilai tiap parameter adalah sebagai berikut. 
+
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parameter Symbol} & \textbf{Value} & \textbf{Source} \\ \hline
+$\pi$    & 13.5       & Estimated \\ \hline
+$\beta$  & 0.0143     & Estimated \\ \hline
+$\sigma_1$ & 0.0001   & Assumed   \\ \hline
+$\sigma_2$ & 0.02     & Assumed   \\ \hline
+$\delta$  & 0.07      & Estimated \\ \hline
+$\mu$     & 0.016     & Estimated \\ \hline
+$\rho$    & 0.0004    & Estimated \\ \hline
+$\tau$    & 0.7       & Assumed   \\ \hline
+$\varepsilon$ & 0.15     & Estimated \\ \hline
+$\eta$     & 0.15     & Estimated \\ \hline
+\end{tabular}
+\caption{\textit{Nilai tiap parameter model matematika penyebaran Covid-19 di Ethiopia}}
+\label{tab:parameters}
+\end{table}
+
+\newpage
+Beberapa persamaan tersebut merupakan representasi kasus penyebaran Covid-19 di Ethiopia. Sehingga, pola dan karakteristik penyebaran Covid-19 di Ethiopia dapat diketahui dengan melakukan analisis pada model tersebut. 
+
+\subsection{Analisis Titik Kesetimbangan (Equilibrium Point)}
+Dalam pemodelan matematika kasus penyebaran penyakit Covid-19, terdapat dua titik ekuilibrium yang dapat dianalisis, yakni ketika kondisi bebas penyakit dan endemik. 
+
+\subsubsection{\textbf{Titik Kesetimbangan Bebas Penyakit}} Kondisi yang akan dianalisis dalam bagian ini adalah ketika belum ada penyebaran penyakit sama sekali, sehingga diperoleh bahwa \textbf{$\beta = \rho = \delta = \varepsilon = \tau = \eta = 0$}. Berikut adalah perhitungan titik-titik setimbang bebas penyakit dalam pemodelan matematika penyebaran Covid-19 di Ethiopia. 
+
+\begin{enumerate}[label=\textbullet{}]
+    \item \textbf{Susceptible (S)}
+    \begin{equation*}
+        \pi + \mu R - \beta(\sigma_1 I + \sigma_2 E)S - \mu S = 0
+    \end{equation*}
+    \begin{equation*}
+         S[-\beta \sigma_1 I - \beta \sigma_2 E - \mu] = -\pi - \mu R
+    \end{equation*}
+    \begin{equation*}
+        S = \frac{\pi + \mu R}{\beta \sigma_1 I + \beta \sigma_2 E + \mu}
+    \end{equation*}
+    \begin{equation}
+        S = \frac{\pi}{\mu}
+    \end{equation}
+
+\newpage
+
+     \item \textbf{Exposed (E)}
+    \begin{equation*}
+        \beta(\sigma_1 I + \sigma_2 E) S - (\delta + \mu)E = 0
+    \end{equation*}
+    \begin{equation*}
+         E[\beta \sigma_2 S - \delta - \mu] = -\beta \sigma_1 IS
+    \end{equation*}
+    \begin{equation*}
+        E = \frac{-\beta \sigma_1 IS}{\beta \sigma_2 S - \delta - \mu}
+    \end{equation*}
+    \begin{equation*}
+        E = \frac{0}{-\mu}
+    \end{equation*}
+    \begin{equation}
+        E = 0
+    \end{equation}
+
+    \item \textbf{Infected (I)}
+    \begin{equation*}
+        \tau \delta E - (\varepsilon + \rho + \mu)I = 0 
+    \end{equation*}
+    \begin{equation*}
+        I = \frac{-\tau \delta \varepsilon}{\varepsilon + \rho + \mu}
+    \end{equation*}
+    \begin{equation*}
+        I = -\frac{0}{\mu}
+    \end{equation*}
+    \begin{equation}
+        I = 0
+    \end{equation}
+
+    \item \textbf{Recovered (R)}
+    \begin{equation*}
+        (1 - \tau) \delta E + \varepsilon I - (\mu + \eta)R = 0
+    \end{equation*}
+    \begin{equation*}
+        R = \frac{ (1 - \tau) \delta E + \varepsilon I}{\mu + \eta}
+    \end{equation*}
+    \begin{equation*}
+        I = \frac{0}{\mu}
+    \end{equation*}
+    \begin{equation}
+        I = 0
+    \end{equation}
+\end{enumerate}
+
+Dari hasil perhitungan tersebut, diperoleh hasil pada persamaan (5),(6),(7), dan (8). Oleh karena itu, titik kesetimbangan bebas penyakit diberikan oleh:
+\begin{equation}
+    E_0 = (S^0, E^0, I^0, R^0) = (\frac{\pi}{\mu},0,0,0)
+\end{equation}
+
+\subsubsection{\textbf{Titik Kesetimbangan Endemik}} Kondisi yang akan dianalisis dalam bagian ini adalah kondisi ketika penyakit Covid-19 tetap ada di antara populasi masyarakat, tetapi tingkat penyebarannya stabil atau dapat dikatakan konstan. Berikut adalah perhitungan titik-titik setimbang bebas penyakit dalam pemodelan matematika penyebaran Covid-19 di Ethiopia. 
+
+Melalui persamaan (2), diperoleh persamaan $S^e$
+\[
+\begin{aligned}
+    S^e &= \frac{E(\delta + \mu)}{\beta \sigma_1 I + \beta \sigma_2 E} \\
+    &= \frac{E(\delta + \mu)}{\beta \sigma_I \left(\frac{\tau \delta E}{\varepsilon + \rho + \mu}\right) + \beta \sigma_2 E} \\ 
+    &= \frac{(\delta + \mu )}{\beta \sigma_1 (\frac{\tau \delta}{\varepsilon + \rho + \mu}) + \beta \sigma_2}
+\end{aligned}
+\]
+
+Sebelum melangkah lebih jauh, akan terdapat beberapa pemisalan untuk lebih mempermudah dan menyederhanakan perhitungan. Pemisalan tersebut di antaranya sebagai berikut. 
+
+\begin{multicols}{2}
+{\setlength{\baselineskip}{0.4\baselineskip}
+\begin{enumerate}
+    \item[] $A_1$ = $\delta + \mu$ 
+    \item[] $A_2$ = $\varepsilon + \rho + \mu$
+    \item[] $A_3$ = $\tau \delta$
+    \item[] $A_4$ = $\mu + \eta$
+    \item[] $B_1$ = $\beta \sigma_1$
+    \item[] $B_2$ = $\beta \sigma_2$
+    \item[] $W_1$ = $A_2 A_4$
+    \item[] $W_1$ = $A_3 B_1 + A_2 B_2$
+    \item[] $W_3$ = $A_2 \delta - A_3 A_2 + \varepsilon A_3$
+\end{enumerate}
+}
+\end{multicols}
+
+Dari pemisalan tersebut, selanjutnya akan ditentukan titik kesetimbangan endemik sebagai berikut. 
+
+\begin{enumerate}[label=\textbullet{}]
+    \item Dari persamaan \textbf{(10)}, diperoleh:
+    \[
+    \begin{aligned}
+        S^e &= \frac{A_1}{\frac{B_1 A_3}{A_2} + \frac{A_2 B_2}{A_2}} \\
+        &= \frac{A_1 A_2}{(A_3 B_1 + A_2 B_2)}
+    \end{aligned}
+    \]
+    \item Dari persamaan (3), diperoleh: 
+    \begin{equation*}
+        \tau \delta E^e = (\varepsilon + \rho + \mu)I  
+    \end{equation*}
+    \begin{equation}
+        I^e = \frac{\tau \delta E^e}{\varepsilon + \rho + \mu}
+    \end{equation}
+    \begin{equation}
+        E^e = \frac{\varepsilon + \rho + \mu}{\tau \delta I^e}
+    \end{equation}
+    
+    \item Selanjutnya, dari persamaan (1) diperoleh: 
+    \begin{align}
+    R^e &= \frac{[B_1 I + B_2 E + \mu] S - \pi} {\mu} \nonumber \\
+    &= \frac{ [B_1 I + B_2 E + \mu][\frac{A_1 A_2}{(A_3 B_1 + A_2 B_2)}]- \mu }{\mu} \nonumber \\
+    &= \frac{ \left( B_1 \left[ \frac{A_3 E}{A_2} \right] + B_2 E + \pi \right) \frac{A_1 A_2}{(A_3B_1 + A_2 B_2)} - \pi}{\mu} \nonumber 
+    \end{align}
+    \begin{align}
+        R^e &= \frac{(B_1 A_1 A_3 + B_2 A_1 A_2) E^e + \mu A_1 A_2 - \pi (A_3 B_1 + A_2 B_2)}{\mu (A_3 B_1 + A_2 B_2)}    
+    \end{align}
+    
+
+    \item Dari Persamaan (4), didapatkan: 
+    \begin{align}
+        (\delta - A_3)E + \varepsilon [\frac{A_3 E}{A_2}] - (\mu + \eta)R &= 0 \nonumber \\
+        E [\delta - A_3 + E \frac{A_3}{A_2}] &= A_4 R \nonumber \\
+        R^e &= \frac{E^e [A_2 \delta - A_3 A_2 + \varepsilon A_3]}{A_2 A_4}
+    \end{align}
+
+    \item Melalui persamaan (12) dan persamaan (13) diperoleh kesamaan nilai $R^e$, sehingga:
+    \[
+    \frac{E^e [A_2 \delta - A_3 A_2 + \varepsilon A_3]}{A_2 A_4} = \frac{(B_1 A_1 A_3 + B_2 A_1 A_2) E^e + \mu A_1 A_2 - \pi (A_3 B_1 + A_2 B_2)}{\mu (A_3 B_1 + A_2 B_2)}
+    \]
+    \[
+    E^e [\frac{(A_2 \delta - A_3 A_2 + \varepsilon A_3) \mu (A_3 B_1 + A_2 B_2) - A_2 A_4 (B_1 A_1 A_3 + B_2 A_1 A_2)}{\mu (A_3 B_1 + A_2 B_2) A_2 A_4}] 
+    \]
+    \[
+    = \frac{\mu A_1 A_2 - \pi (A_3 B_1 + A_2 B_2)}{\mu A_3 B_1 + A_2 B_2}
+    \]
+    
+    \begin{align}
+        E^e &= \frac{A_2 A_4 [\mu A_1 A_2 - \pi(A_3 B_1 + A_2 B_2)]}{(A_2 \delta - A_3 A_2 + \varepsilon A_3)(A_3 B_1 + A_2 B_2)\mu - A_2 A_4 (B_1 A_1 A_3 + B_2 A_1 A_2)} \nonumber \\
+        &= \frac{A_2 A_4 [\mu A_1 A_2 - \pi (A_3 B_1 + A_2 B_2)]}{[A_3 B_1 + A_2 B_2][(A_2 \delta - A_3 A_2 + \varepsilon A_3) \mu - A_1 A_2 A_4]} \nonumber \\
+        &= \frac{W_1 [\mu A_1 A_2 - \pi W_2]}{W_2 [(A_2 \delta A_3 A_2 + \varepsilon A_3)\mu - A_1 W_1]} \nonumber \\
+        &= \frac{W_1 [\mu A_1 A_2 - \pi W_2]}{W_2 [\mu W_3 - A_1 W_1]}
+    \end{align}
+    \item Selanjutnya, dari persamaan (10), diperoleh hubungan bahwa: 
+    \begin{align}
+        I^e &= \frac{A_3 E^e}{A_2}  \nonumber \\
+        I^e &= \frac{A_3 W_1 [\mu A_1 A_2 - \pi W_2]}{W_2 A_2 [(A_2 \delta - A_3 A_1 + \varepsilon A_3) \mu - A_1 W_1} \nonumber\\
+        I^e &= \frac{A_3 W_1[\mu A_1 A_2 - \pi W_2]}{A_2 W_2 [\mu W_3 - A_1 W_1]} 
+    \end{align}
+    
+    \item Selanjutnya, akan ditentukan nilai $R^e$ melalui hubungan pada persamaan (13), diperoleh: 
+    \[
+    \begin{aligned}
+        R^e &= E^e \frac{W_3}{A_2 A_4} 
+    \end{aligned}
+    \]
+    \begin{equation}
+        R^e = \frac{W_1 W_3 (\mu A_1 A_2 - \pi W_2)}{A_2 A_4 W_2 (\mu W_3 - A_1 W_1)}
+    \end{equation}  
+\end{enumerate}
+
+Dari hasil perhitungan tersebut, diperoleh titik kesetimbangan pada keadaan bebas penyakit adalah 
+\[
+\begin{aligned}
+    (S^e, E^e, I^e, R^e) &= (\frac{A_1 A_2}{(A_3 B_1 + A_2 B_2)}, \frac{W_1 (\mu A_1 A_2 - \pi W_2}{W_2 (\mu W_3 - A_1 W_1}, \frac{A_3 W_1[\mu A_1 A_2 - \pi W_2]}{A_2 W_2 [\mu W_3 - A_1 W_1]}, \\
+    & \frac{W_1 W_3 (\mu A_1 A_2 - \pi W_2)}{A_2 A_4 W_2 (\mu W_3 - A_1 W_1)})
+\end{aligned}
+\]
+
+\subsection{Linierisasi}
+Sistem persamaan diferensial (PD) dalam kasus penyebaran penyakit Covid-19 di Ethiopia termasuk dalam sistem PD \textit{nonlinear}. Untuk lebih mempermudah perhitungan untuk menganalisis sistem PD tersebut, dapat diterapkan linearisasi untuk membentuk sistem pd linier. 
+
+Dari titik ekuilibrium bebas penyakit yang telah diperoleh pada persamaan (9), selanjutnya akan dilakukan linearisasi di sekitar titik tersebut menggunakan deret Taylor. Berikut adalah perhitungan linearisasi pada titik $E_0 = (S^0, E^0, I^0, R^0)$ = ($\frac{\pi}{\mu}$, 0, 0, 0). 
+
+Diketahui sistem persamaan diferensial penyebaran Covid-19 di Ethiopia adalah sebagai berikut. 
+
+\[
+\begin{aligned}
+    \dot{S} &= \pi + \mu R - \beta (\sigma_1 I + \sigma_2 E)S - \mu S &&= f_1, \\
+    \dot{E} &= \beta(\sigma_1 I + \sigma_2 E) S - (\delta + \mu)E &&= f_2, \\
+    \dot{I} &= \tau \delta E - (\varepsilon + \rho + \mu) I &&= f_3, \\
+    \dot{R} &= (1 - \tau) \delta E + \varepsilon I - (\mu + \eta) R &&= f_4.
+\end{aligned}
+\]
+\newpage
+Linearisasi $f_1$ dan $f_2$
+{\setlength{\baselineskip}{0.4\baselineskip}
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbullet{}]
+    \item $\frac{\partial f_1}{\partial S} = -\beta(\sigma_1 I + \sigma_2 E) - \mu$
+    \item $\frac{\partial f_1}{\partial E} = -\beta \sigma_2 S$
+    \item $\frac{\partial f_1}{\partial I} = -\beta \sigma_1 S$
+    \item $\frac{\partial f_1}{\partial R} = \eta$
+
+    \item $\frac{\partial f_2}{\partial S} = \beta(\sigma_1 I + \sigma_2 E)$
+    \item $\frac{\partial f_2}{\partial E} = - (\delta + \mu)$
+    \item $\frac{\partial f_2}{\partial I} = \beta \sigma_1 S$
+    \item $\frac{\partial f_2}{\partial R} = 0$
+\end{enumerate}
+\end{multicols}
+}
+
+Setelah itu, berikut adalah perhitungan linearisasi $f_1$ dengan deret Taylor di sekitar titik kestabilan bebas penyakit $E_0 = (\frac{\pi}{\mu}, 0, 0, 0)$.
+
+$\begin{aligned}
+\hat{f_1} &= f_1\left(\frac{\pi}{\mu}, 0, 0, 0\right) 
++ \left[\frac{\partial f_1}{\partial S}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} \left(S - \frac{\pi}{\mu}\right) \\
+&\quad + \left[\frac{\partial f_1}{\partial E}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (E - 0) 
++ \left[\frac{\partial f_1}{\partial I}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (I - 0) \\
+&\quad + \left[\frac{\partial f_1}{\partial R}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (R - 0) \\
+&\quad = \pi - 0 - 0 - \mu \left(\frac{\pi}{\mu}\right) + (- \mu) (S - \frac{\pi}{\mu}) - \beta \sigma_2 \frac{\pi}{\mu} E - \beta \sigma_1 \frac{\pi}{\mu} I + \mu R \\
+&\quad = \pi - \pi - \mu S + \pi - \frac{\beta \sigma_2 \pi E}{\mu} - \frac{\beta \sigma_1 \pi I}{\mu} + \eta R \\ 
+&\quad = \pi - \mu S - \frac{\beta \pi}{\mu} (\sigma_2 E + \sigma_1 I) + \eta R
+\end{aligned}$
+
+\vspace{0.8cm}
+
+Sehingga, diperoleh $\hat{f_1}$ hasil linearisasi adalah: 
+    \begin{equation}
+        \hat{f_1} = \pi - \mu S - \frac{\beta \pi}{\mu} (\sigma_2 E + \sigma_1 I) + \eta R
+    \end{equation}
+
+\vspace{0.2cm}
+
+Selanjutnya, terdapat perhitungan linearisasi $f_2$ dengan deret Taylor di sekitar titik kestabilan bebas penyakit $E_0 = (\frac{\pi}{\mu}, 0, 0, 0)$.
+
+$\begin{aligned}
+\hat{f_2} &= f_2\left(\frac{\pi}{\mu}, 0, 0, 0\right) 
++ \left[\frac{\partial f_2}{\partial S}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} \left(S - \frac{\pi}{\mu}\right) \\
+&\quad + \left[\frac{\partial f_2}{\partial E}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (E - 0) 
++ \left[\frac{\partial f_2}{\partial I}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (I - 0) \\
+&\quad + \left[\frac{\partial f_2}{\partial R}\right]_{\left(\frac{\pi}{\mu}, 0, 0, 0\right)} (R - 0) \\
+&\quad = 0 + 0 + (-\delta + \mu)E + I\left[\beta \frac{\sigma_1 \pi}{\mu}\right] \\
+&\quad = E (\mu - \delta) + I\left[\beta \frac{\sigma_1 \pi}{\mu}\right] 
+\end{aligned}$
+
+\vspace{0.5cm}
+
+Sehingga, diperoleh $\hat{f_2}$ hasil linearisasi adalah: 
+    \begin{equation}
+        \hat{f_2} = E (\mu - \delta) + I\left[\beta \frac{\sigma_1 \pi}{\mu}\right]
+    \end{equation}
+
+Dari hasil perhitungan di atas, telah diperoleh sistem persamaan diferensial (PD) baru yang linear. Berikut adalah sistem PD linier tersebut. 
+
+\[
+\begin{aligned}
+    \dot{S} &= \pi - \mu S - \frac{\beta \pi}{\mu} (\sigma_2 E + \sigma_1 I) + \eta R &&= f_1, \\
+    \dot{E} &= E (\mu - \delta) + I \left(\frac{\beta \sigma_I \pi}{\mu}\right) &&= f_2, \\
+    \dot{I} &= \tau \delta E - (\varepsilon + \rho + \mu) I &&= f_3, \\
+    \dot{R} &= (1 - \tau) \delta E + \varepsilon I - (\mu + \eta) R &&= f_4.
+\end{aligned}
+\]
+
+Lewat hasil linierisasi tersebut, model matematika penyebaran Covid-19 di Ethiopia menjadi lebih mudah untuk dapat dianalisis pola-polanya yang saling berhubungan. 
+
+\subsection{Analisis Kestabilan}
+Untuk dapat mengetahui karakteristik penyebaran penyakit Covid-19 di Ethiopia, dapat dilakukan analisis kestabilan model yang ada. Berikut adalah analisis kestabilan pada titik kesetimbangan.
+
+\subsubsection{Titik Kesetimbangan Bebas Penyakit}
+Berdasarkan hasil perhitungan sebelumnya, diperoleh titik kesetimbangan bebas penyakit adalah sebagai berikut. 
+\[
+K_0 = \left(S^0, E^0, I^0, R^0\right) = \left(\frac{\pi}{\mu}, 0, 0, 0\right)
+\]
+Selanjutnya akan dilakukan analisis kestabilan sistem pada titik tersebut dengan menganalisisnya melalui nilai eigen model tersebut sesuai dengan persamaan:
+
+\[
+    |J - \lambda I| = 0 
+\]
+
+Diketahui matriks \textit{Jacobi} (\textit{J}) :
+\[
+J =
+\begin{vmatrix}
+\frac{\partial f_1}{\partial S} & \frac{\partial f_1}{\partial E} & \frac{\partial f_1}{\partial I} & \frac{\partial f_1}{\partial R} \\
+\frac{\partial f_2}{\partial S} & \frac{\partial f_2}{\partial E} & \frac{\partial f_2}{\partial I} & \frac{\partial f_2}{\partial R} \\
+\frac{\partial f_3}{\partial S} & \frac{\partial f_3}{\partial E} & \frac{\partial f_3}{\partial I} & \frac{\partial f_3}{\partial R} \\
+\frac{\partial f_4}{\partial S} & \frac{\partial f_4}{\partial E} & \frac{\partial f_4}{\partial I} & \frac{\partial f_4}{\partial R} \\
+\end{vmatrix}
+\]
+Pada Subbab sebelumnya telah didapatkan sistem PD hasil linierisasi. Sistem persamaan diferensial hasil linierisasi tersebut adalah:
+\[
+\begin{aligned}
+    \dot{S} &= \pi - \mu S - \frac{\beta \pi}{\mu} (\sigma_2 E + \sigma_1 I) + \eta R &&= f_1, \\
+    \dot{E} &= E (\mu - \delta) + I \left(\frac{\beta \sigma_I \pi}{\mu}\right) &&= f_2, \\
+    \dot{I} &= \tau \delta E - (\varepsilon + \rho + \mu) I &&= f_3, \\
+    \dot{R} &= (1 - \tau) \delta E + \varepsilon I - (\mu + \eta) R &&= f_4.
+\end{aligned}
+\]
+
+Untuk mempermudah perhitungan, selanjutnya akan dilakukan pemisalan terhadap beberapa parameter-parameter. Pemisalan tersebut di antaranya sebagai berikut. 
+\[
+\begin{aligned}
+    P_1 &= \frac{\beta \pi}{\mu} \sigma_I, & \quad Q_1 &= \tau \delta, \\
+    P_2 &= \frac{\beta \pi}{\mu} \sigma_E, & \quad Q_2 &= \varepsilon + \rho + \mu, \\Q_3 &=
+    \delta - \mu & \quad Q_4 &= \mu + \eta.
+\end{aligned}
+\]
+
+Berikutnya akan ditentukan masing-masing nilai turunan parsial dari tiap-tiap fungsi terhadap setiap variabel. Berikut adalah hasil turunan parsialnya. 
+
+\[
+\begin{aligned}
+    % Kolom Kiri
+    \bullet \, \frac{\partial f_1}{\partial S} &= -\mu, & \quad
+    \bullet \, \frac{\partial f_2}{\partial S} &= 0, \\
+    \bullet \, \frac{\partial f_1}{\partial E} &= -\frac{\beta \pi}{\mu} \sigma_2 = -P_2, & \quad
+    \bullet \, \frac{\partial f_2}{\partial E} &= \mu - \delta = Q_3, \\
+    \bullet \, \frac{\partial f_1}{\partial I} &= -\frac{\beta \pi}{\mu} \sigma_I = -P_1, & \quad
+    \bullet \, \frac{\partial f_2}{\partial I} &= \frac{\beta \pi}{\mu} \sigma_I = P_1, \\
+    \bullet \, \frac{\partial f_1}{\partial R} &= \eta, & \quad
+    \bullet \, \frac{\partial f_2}{\partial R} &= 0.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+    % Kolom Kiri
+    \bullet \, \frac{\partial f_3}{\partial S} &= 0, & \quad
+    \bullet \, \frac{\partial f_4}{\partial S} &= 0, \\
+    \bullet \, \frac{\partial f_3}{\partial E} &= \tau \delta = Q_1, & \quad
+    \bullet \, \frac{\partial f_4}{\partial E} &= (1 - \tau) \delta, \\
+    \bullet \, \frac{\partial f_3}{\partial I} &= -(\varepsilon + \rho + \mu) = -Q_1, & \quad
+    \bullet \, \frac{\partial f_4}{\partial I} &= \varepsilon, \\
+    \bullet \, \frac{\partial f_3}{\partial R} &= 0, & \quad
+    \bullet \, \frac{\partial f_4}{\partial R} &= -(\mu + \eta).
+\end{aligned}
+\]
+
+\vspace{0.7cm}
+
+\newpage
+Hasil tiap-tiap nilai turunan parsial tersebut kemudian disubstitusi ke dalam suatu matriks jacobian. Sehingga, diperoleh hasil sebagai berikut. 
+
+\[
+J_{K_0} =
+\begin{bmatrix}
+-\mu & -P_2 & -P_1 & \eta \\
+0 & -Q_3 & P_1 & 0 \\
+0 & Q_1 & -Q_2 & 0 \\
+0 & \delta - Q_1 & \varepsilon & -Q_4
+\end{bmatrix}
+\]
+
+Pada tahap selanjutnya, akan ditentukan nilai eigen untuk menganalisis kestabilan dari model matematika penyebaran penyakit Covid-19 di Ethiopia. Untuk dapat menentukan nilai eigen, dapat digunakan persamaan berikut. 
+
+\[
+\left| J - \lambda I \right| = 0
+\]
+\[
+\left|
+\begin{matrix}
+-\mu - \lambda & -P_2 & -P_1 & \eta \\
+0 & -Q_3 - \lambda & P_1 & 0 \\
+0 & Q_1 & -Q_2 - \lambda & 0 \\
+0 & \delta - Q_1 & \varepsilon & -Q_4 - \lambda
+\end{matrix}
+\right| = 0
+\]
+\[
+(-\mu - \lambda) 
+\left|
+\begin{matrix}
+-Q_3-\lambda & P_1 & 0 \\
+Q_1 & -Q_2 - \lambda & 0 \\
+\delta - Q_1 & \varepsilon & -Q_4 - \lambda
+\end{matrix}
+\right| = 0
+\]
+\[
+(-\mu - \lambda)(-Q_4-\lambda)
+\left|
+\begin{matrix}
+-Q_3 - \lambda & P_1 \\
+Q_1 & -Q_2 - \lambda
+\end{matrix}
+\right| = 0
+\]
+\[
+(-\mu - \lambda_1)(-Q_4-\lambda_2)
+\Big[(-Q_3 - \lambda_3)(-Q_2- \lambda_4) - P_1 Q_1\Big] = 0
+\]
+
+Dari bentuk tersebut, dapat diamati bahwa nilai dari $\lambda_1$ dan $\lambda_2$ memiliki tanda negatif yang mengindikasikan bahwa model matematika yang telah disusun pada bagian sebelumnya adalah model yang stabil. Selanjutnya untuk memastikan kestabilan sistem, akan ditentukan menggunakan kriteria kestabilan Routh-Hurwitz pada $\lambda_3$ dan $\lambda_4$. Berikut adalah pengujian menggunakan uji kestabilan Routh-Hurwitz. 
+\[
+Q_3 Q_2 + \lambda Q_3 + \lambda Q_2 + \lambda^2 - P_1 Q_1
+\]
+\[
+\lambda^2 + \lambda(Q_2 + Q_3) + (Q_3 Q_2 - P_1 Q_1)
+\]
+\newpage
+Uji kestabilan Routh-Hurwitz:
+% \[
+% \begin{bmatrix}
+% \lambda^2 & a_0 & a_2 \\
+% \lambda & a_1 & a_3 \\
+% 1 & b_1 & b_2
+% \end{bmatrix}
+% \quad \longrightarrow \quad
+% \begin{bmatrix}
+% 1 & B_3 B_2 - A_1 B_1 \\
+% B_2 + B_3 & 0
+% \end{bmatrix}
+% \]
+
+\[
+\begin{array}{c|cc}
+\lambda^2 & a_0 & a_2 \\
+\lambda^1 & a_1 & 0 \\
+\lambda^0 & b_1 & 
+\end{array}
+\]
+
+\[
+b_1 = \frac{\left( Q_2 + Q_3 \right) \left[ Q_3 Q_2 - P_1 Q_1 \right]}{\left[ Q_2 + Q_3 \right]}
+\]
+
+Dari perhitungan menggunakan uji kestabilan Routh-Hurwitz tersebut diperoleh bahwa sistem akan stabil ketika memenuhi:  \[Q_3 Q_2 \geq P_1 Q_1\]
+
+Berdasarkan nilai parameter pada \textbf{\textit{tabel Nilai tiap parameter model matematika penyebaran Covid-19 di Ethiopia}}, diketahui bahwa:
+
+\begin{equation*}
+\begin{aligned}
+    Q_3 Q_2 - P_1 Q_1 &= (\delta - \mu)(\varepsilon + \rho + \mu) - \left(\frac{\beta \pi}{\mu} \sigma_1\right)(\tau \delta) \\
+    &= (0.07 - 0.016)(0.15 + 0.0004 + 0.016) - \left(\frac{(0.0143)(13.5)}{0.016} \cdot 0.0001\right)(0.7)(0.07) \\
+    &= (0.054)(0.1664) - (0.000089375)(0.049)\\
+    &= 0.0089856 - 0.0004379375\\
+    &= 0.008547
+\end{aligned}
+\end{equation*}
+
+Sehingga, dari hasil perhitungan tersebut terbukti bahwa model matematika penyebaran penyakit Covid-19 pada titik bebas penyakit adalah \textbf{stabil}. 
+
+\subsubsection{Titik Kesetimbangan Endemik}
+Pada titik kesetimbangan endemik, analisis kestabilan akan menggunakan sistem persamaan diferensial awal sebelum proses linierisasi. Berikut adalah proses perhitungan masing-masing nilai eigen:
+
+\[
+\left| J - \lambda I \right| = 0
+\]
+\[
+\left|
+\begin{matrix}
+-(\beta \sigma_1 I^e + \beta \sigma_2 E^e -\mu) - \lambda & -\beta \sigma_2 S^e & -\beta \sigma_1 S^e & \mu \\
+\beta \sigma_2 E^e + \beta \sigma_1 I^e & (\beta \sigma_2 S^e - (\delta + \mu)) - \lambda & \beta \sigma_1 S & 0 \\
+0 & \tau \delta & (\varepsilon + \rho + \mu) - \lambda & 0 \\
+0 & (1-\tau) \delta & \varepsilon & -(\mu + \eta) - \lambda
+\end{matrix}
+\right| = 0
+\]
+\[
+\left|
+\begin{matrix}
+-0.0472435 - \lambda & -0.0858735 & -0.0004293 & 0.016 \\
+0.0312435 & -0.0860135 - \lambda & 0.000429367 & 0 \\
+0 & 0.049 & -0.1664 - \lambda & 0 \\
+0 & 0.021 & 0.15 & -0.166 - \lambda
+\end{matrix}
+\right| = 0
+\]
+Melalui bantuan software MATLAB, diperoleh hasil nilai eigen sebagai berikut:
+
+\begin{multicols}{2}
+{\setlength{\baselineskip}{0.4\baselineskip}
+\begin{enumerate}
+    \item[] $-\lambda_1 = -0.0697 + 0.45i$
+    \item[] $-\lambda_2 = -0.0697 - 0.45i$
+    \item[] $-\lambda_3 = -0.1448$
+    \item[] $-\lambda_4 = -0.1814$
+\end{enumerate}
+}
+\end{multicols}
+Dari hasil perhitungan, diperoleh bahwa semua nilai eigen bernilai negatif atau ($\lambda < 0$). Sehingga, dapat disimpulkan bahwa model penyebaran penyakit Covid-19 tersebut \textbf{stabil} pada titik kesetimbangan endemik. 
+
+\newpage
+\begin{center}
+\title{\LARGE{\textbf{KESIMPULAN}}}
+\end{center}
+
+Dari hasil analisis yang telah dilakukan, terdapat beberapa kesimpulan di antaranya adalah sebagai berikut. 
+
+\begin{enumerate}
+    \item Dengan menggunakan model matematika \cite{tilahun2021mathematical}, diperoleh bahwa model tersebut memiliki titik kesetimbangan bebas penyakit pada titik $E_0 = (S^0, E^0, I^0, R^0) = (\frac{\pi}{\mu}, 0, 0, 0)$. Dari hasil analisis menggunakan kriteria \textit{Routh-Hurwitz} diperoleh  bahwa model tersebut \textbf{stabil} pada titik kesetimbangan bebas penyakit. 
+    \item Titik kesetimbangan endemik (Endemic equilibrium point) dicapai ketika seluruh kondisi populasi berada  pada jumlah tak-nol. Pada kondisi ini memperlihatkan kondisi ketika beberapa orang masih terpapar penyakit Covid-19, akan tetapi laju pertumbuhannya dalam kondisi stabil atau masih terkendali. Diperoleh titik setimbang endemiknya sebagai berikut.
+    \begin{equation*}
+        \begin{aligned}
+(S^e, E^e, I^e, R^e) = 
+&\left(
+\frac{A_1 a_2}{A_3 B_1 + A_2 B_2}, 
+\frac{W_1 (\mu A_1 a_2 - \pi W_2)}{W_2 (\mu W_3 - A_1 W_1)}, \right. \\
+&\left. \frac{A_3 W_1 (\mu A_1 A_2 - \pi W_2)}{A_2 W_2 (\mu W_3 - A_1 W_1)}, 
+\frac{W_1 W_3 (\mu A_1 A_2 - \pi W_2)}{A_2 A_4 W_2 (\mu W_3 - A_1 W_1)}
+\right)
+        \end{aligned}
+    \end{equation*}
+    \item Melalui bantuan perhitungan menggunakan \textit{software} MATLAB, diperoleh hasil bahwa model tersebut stabil pada titik kesetimbangan bebas penyakit. Sehingga, dapat disimpulkan bahwa ketika penyakit tersebut mencapai titik endemik, maka penyebaran penyakit Covid-19 akan tetap terjadi, tetapi dalam keadaan yang stabil. 
+\end{enumerate}
+
+\newpage
+
+\bibliographystyle{apalike}
+
+    \bibliography{referensi1}
+
+
+\end{document}
